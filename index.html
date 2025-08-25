@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sis Tobi, Loving You From Afar 💞</title>
+
+  <!-- Cute fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Pacifico&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #fff7fb;
+      --ink: #4b3b47;
+      --soft: #ffdff2;
+      --soft-2:#e8f7ff;
+      --accent:#ff7fbf;
+      --accent-2:#9ad4ff;
+      --card:#ffffffcc;
+      --shadow: 0 10px 30px rgba(0,0,0,.08);
+      --radius: 22px;
+      --glow: 0 0 0px rgba(255,127,191,0), 0 0 30px rgba(255,127,191,.28);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin:0; padding:0; background: var(--bg); color: var(--ink); font-family: 'Quicksand', system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    a { color: var(--accent); text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    /* Floating heart confetti */
+    .hearts {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .hearts span{
+      position:absolute;
+      width: 12px; height: 12px;
+      background: radial-gradient(circle at 30% 30%, #fff, var(--accent));
+      transform: rotate(45deg);
+      animation: floatUp linear infinite;
+      opacity:.65;
+      filter: drop-shadow(0 2px 6px rgba(255,127,191,.35));
+    }
+    .hearts span::before,
+    .hearts span::after{
+      content:"";
+      position:absolute;
+      width: 12px; height: 12px;
+      background: radial-gradient(circle at 30% 30%, #fff, var(--accent));
+      border-radius:50%;
+    }
+    .hearts span::before{ top:-6px; left:0; }
+    .hearts span::after{ left:-6px; top:0; }
+
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) rotate(45deg) scale(.6); }
+      100% { transform: translateY(-10vh) rotate(45deg) scale(1); }
+    }
+
+    /* Sparkle overlay */
+    .sparkles {
+      position: fixed; inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle at 10% 20%, rgba(255,255,255,.8) 0 2px, transparent 3px),
+        radial-gradient(circle at 70% 40%, rgba(255,255,255,.9) 0 1.5px, transparent 2.5px),
+        radial-gradient(circle at 40% 80%, rgba(255,255,255,.7) 0 2px, transparent 3px),
+        radial-gradient(circle at 90% 90%, rgba(255,255,255,.7) 0 1.5px, transparent 3px);
+      background-size: 300px 300px, 400px 400px, 350px 350px, 500px 500px;
+      mix-blend-mode: screen;
+      animation: twinkle 12s linear infinite;
+      opacity:.55;
+      z-index: 0;
+    }
+    @keyframes twinkle {
+      0% { background-position: 0 0, 0 0, 0 0, 0 0; }
+      100% { background-position: 300px 300px, -400px -400px, 350px -350px, -500px 500px; }
+    }
+
+    /* Layout wrappers */
+    header.hero {
+      position: relative;
+      z-index: 1;
+      padding: clamp(24px, 5vw, 48px);
+      display: grid;
+      gap: 24px;
+      align-items: center;
+      grid-template-columns: 1.1fr 1.2fr;
+      background:
+        radial-gradient(1200px 600px at 10% -10%, var(--soft) 0, transparent 60%),
+        radial-gradient(1000px 800px at 110% 10%, var(--soft-2) 0, transparent 65%);
+    }
+    @media (max-width: 900px){
+      header.hero{ grid-template-columns: 1fr; }
+    }
+
+    .photo-wrap{
+      position: relative;
+      padding: 18px;
+      border-radius: calc(var(--radius) + 16px);
+      background: linear-gradient(145deg, #fff, #fff0f6);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+
+    .photo {
+      aspect-ratio: 1/1;
+      border-radius: 28px;
+      background: #fff;
+      overflow:hidden;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+    .photo img{
+      width:100%; height:100%; object-fit: cover;
+      transform: scale(1.06);
+      filter: saturate(1.08) contrast(1.02);
+      animation: slowPan 18s ease-in-out infinite alternate;
+    }
+    @keyframes slowPan {
+      from { transform: scale(1.06) translate3d(-8px, 0, 0); }
+      to   { transform: scale(1.12) translate3d(8px, 0, 0); }
+    }
+
+    .badge {
+      position:absolute;
+      bottom: 12px; right: 12px;
+      font-weight: 700;
+      background: var(--accent);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 999px;
+      box-shadow: var(--shadow);
+      transform: rotate(-6deg);
+      text-shadow: 0 1px 0 rgba(0,0,0,.1);
+    }
+
+    h1.title {
+      font-family: 'Pacifico', cursive;
+      font-size: clamp(32px, 6vw, 60px);
+      margin: 0;
+      line-height: 1.05;
+      letter-spacing: .5px;
+      text-shadow: 0 2px 0 #fff;
+    }
+    .subtitle {
+      margin: 8px 0 18px;
+      font-size: clamp(16px, 2.2vw, 20px);
+      opacity:.9;
+    }
+
+    .pill {
+      display:inline-flex; align-items:center; gap:10px;
+      background: #fff;
+      padding: 10px 14px;
+      border-radius: 999px;
+      box-shadow: var(--shadow);
+      font-weight:600;
+    }
+    .pill .dot{
+      width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px rgba(255,127,191,.8);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse{
+      0%,100%{ transform: scale(1); opacity:1; }
+      50%{ transform: scale(1.6); opacity:.4; }
+    }
+
+    .controls{
+      margin-top: 16px;
+      display:flex;flex-wrap:wrap; gap:12px;
+    }
+    .controls button{
+      border:0; padding:12px 16px; border-radius: 12px; cursor:pointer; font-weight:700;
+      background: linear-gradient(180deg, #fff, #ffeef7);
+      box-shadow: var(--shadow);
+      transition: transform .15s ease, box-shadow .2s ease;
+    }
+    .controls button:hover{ transform: translateY(-2px); box-shadow: 0 14px 40px rgba(255,127,191,.26); }
+    .controls .glow{ box-shadow: var(--glow); }
+
+    /* Section wrapper */
+    section{
+      position: relative;
+      z-index:1;
+      padding: clamp(28px, 6vw, 64px) clamp(18px, 5vw, 64px);
+    }
+
+    /* Memory timeline */
+    .timeline {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; gap: 18px;
+    }
+    .t-row{
+      display:grid; gap:18px;
+      grid-template-columns: 1fr 40px 1fr;
+      align-items: stretch;
+    }
+    @media (max-width:900px){
+      .t-row{ grid-template-columns: 16px 1fr; }
+      .t-row .card.left{ grid-column: 2 / -1; }
+      .t-row .card.right{ grid-column: 2 / -1; }
+    }
+    .line{
+      position: relative;
+    }
+    .line::before{
+      content:"";
+      position:absolute; left:50%; transform:translateX(-50%);
+      width:6px; top:0; bottom:0; background: linear-gradient(180deg, var(--accent), var(--accent-2));
+      border-radius: 999px;
+    }
+    .dot{
+      position:absolute; left:50%; transform: translate(-50%, -50%);
+      width:22px; height:22px; border-radius:50%;
+      background:#fff; outline:6px solid var(--accent); box-shadow: var(--shadow);
+      top: 50%;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: clamp(16px, 3vw, 24px);
+      transform: translateY(16px);
+      opacity: 0;
+      animation: reveal .7s ease forwards;
+    }
+    .card:nth-child(odd){ animation-delay: .05s; }
+    .card h3{
+      margin: 0 0 6px;
+      font-size: 20px;
+    }
+    .card p{ margin: 8px 0; line-height: 1.6; }
+
+    @keyframes reveal{
+      to { transform: translateY(0); opacity:1; }
+    }
+
+    /* Letters carousel */
+    .letters {
+      max-width: 1050px; margin: 0 auto;
+    }
+    .carousel{
+      position:relative; overflow: hidden; border-radius: var(--radius);
+      background: linear-gradient(180deg, #fff, #fff8fd);
+      box-shadow: var(--shadow);
+    }
+    .slides{
+      display:flex; transition: transform .6s cubic-bezier(.2,.65,.2,1);
+    }
+    .slide{
+      min-width:100%; padding: clamp(20px, 4vw, 36px);
+    }
+    .slide h4{
+      margin: 0 0 6px; font-size: 18px; opacity: .8;
+    }
+    .slide p{ margin: 10px 0; line-height: 1.8; }
+
+    .car-buttons{
+      display:flex; gap:8px; justify-content:center; margin-top: 12px;
+    }
+    .car-buttons button{
+      width:10px; height:10px; border-radius:999px; background:#ffd1ec; border:0; cursor:pointer;
+      box-shadow: var(--shadow);
+    }
+    .car-buttons button.active{ background: var(--accent); }
+
+    /* Gallery */
+    .gallery{
+      max-width: 1100px; margin: 0 auto; display:grid; gap: 14px;
+      grid-template-columns: repeat(12, 1fr);
+    }
+    .tile{ border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); background:#fff; }
+    .tile img{ width:100%; height:100%; object-fit: cover; }
+    .span-6{ grid-column: span 6; aspect-ratio: 16/10; }
+    .span-3{ grid-column: span 3; aspect-ratio: 1/1; }
+    .span-4{ grid-column: span 4; aspect-ratio: 4/5; }
+    @media (max-width:900px){
+      .span-6, .span-3, .span-4{ grid-column: span 12; }
+    }
+
+    /* Footer note */
+    footer{
+      text-align:center; padding: 28px 18px 56px; opacity:.8;
+    }
+
+    /* Tiny utilities */
+    .center{ text-align: center; }
+    .note { font-size: 14px; opacity: .8; }
+
+    /* Cute button link */
+    .btn{
+      display:inline-block; padding:12px 16px; background:var(--accent); color:#fff; border-radius:12px; font-weight:700;
+      box-shadow: 0 10px 30px rgba(255,127,191,.25);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- floating sparkles + hearts -->
+  <div class="sparkles" aria-hidden="true"></div>
+  <div class="hearts" aria-hidden="true" id="hearts"></div>
+
+  <!-- HERO -->
+  <header class="hero" role="banner">
+    <div class="photo-wrap">
+      <div class="photo" aria-label="Sisters photo">
+        <!-- 🔄 Replace this image with your own -->
+        <img src="ra.jpeg.jpg" alt="Us, sisters, smiling together" />
+        <div class="badge">so lucky ✨</div>
+      </div>
+    </div>
+
+    <div>
+      <div class="pill" aria-label="Distance note"><span class="dot"></span> Loving you from afar, always</div>
+      <h1 class="title">Sis, My Heart Lives Next Door To Yours 💗</h1>
+      <p class="subtitle">No miles can mute the giggles we’ve saved, the lessons you’ve given, and the thousand little ways you’ve made my life softer. This is our tiny, sparkly time-capsule—press play, wander through memories, and feel how close “afar” can be.</p>
+
+      <!-- 🔊 Music controls (replace file) -->
+    Your browser does not support the audio element.
+  </audio></span>
+      <audio id="song" src="Hillsong_Young_Free_Ft_Lacrae_-_PEACE_CeeNaija.com_.mp3" preload="metadata"></audio>
+      <div class="controls" aria-label="Music and motion controls">
+        <button id="play" class="glow">▶️ Play </button>
+        <button id="pause">⏸️ Pause</button>
+        <button id="heartsToggle">💞 More Hearts</button>
+        <button id="scroll">🪄 Take Me Through</button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- MEMORIES TIMELINE -->
+  <section aria-labelledby="memories">
+    <h2 id="memories" class="center" style="font-family: Pacifico, cursive; font-size: clamp(26px, 5vw, 44px); margin: 0 0 20px;">Our Little Timeline of Always</h2>
+    <p class="center" style="max-width: 900px; margin: 0 auto 24px;">From hand-me-down jokes to secret recipes, these are the tiny galaxies we orbit. I wrote these to remind you how wildly lucky I am to have you—how every ordinary day with you turns into a souvenir I tuck into my pocket for the faraway days.</p>
+
+    <div class="timeline">
+      <!-- Row 1 -->
+      <div class="t-row">
+        <div class="card left">
+          <h3>Chapter One: Dear Tobi</h3>
+          <p>having you as my sister is one of the greatest blessings in my life. You’ve been my guide, my safe place, and my forever best friend. Thank you for always understanding me, loving me, and standing by me. I hope you know how much you mean to me more than words could ever say. I love you endlessly 🤍</p>
+        </div>
+        <div class="line"><div class="dot" aria-hidden="true"></div></div>
+        <div class="card right">
+          <h3>Where It All Began 🤍</h3><p>The little moments of our childhood will always be my favorite treasures. Like the times we’d watch movies, cry at the same scenes, then glance at each other and burst into laughter. Or how we’d carefully use a ruler to split a Gala so neither of us got the bigger piece 🥹🍫. Those simple, silly moments hold the biggest place in my heart, and I’ll carry them with me forever.💕</p>
+        </div>
+      </div>
+
+      <!-- Row 2 -->
+      <div class="t-row">
+        <div class="card left">
+          <h3>25 Years of You ✨</h3>
+          <p>🥹💖From being my little sunshine to becoming my closest friend, you’ve grown into someone I admire so much. Even though you’re my younger sister, you’ve taught me things without even knowing it. No matter how grown you get, you’ll always be my baby girl, my safe place, and one of my favorite people in this world.</p>
+        </div>
+        <div class="line"><div class="dot" aria-hidden="true"></div></div>
+        <div class="card right">
+          <h3>Quarter Century, Full of Love 💖”</h3>
+          <p>From the day you arrived, you’ve been my little light 🌟, my laughter, and my forever best friend 💖. Seeing you grow into such an amazing woman fills me with so much pride. No matter how old you get, you’ll always be my baby, my heart, and one of my greatest blessings 🫶🍀.</p>
+        </div>
+      </div>
+
+      <!-- Row 3 -->
+      <div class="t-row">
+        <div class="card left">
+          <h3>Our Dictionary of Little Things</h3>
+          <p><em>Lucky</em>, noun: watching you tie your hair and realizing hands can become lullabies. <em>Home</em>, noun: any place your laugh arrives first. <em>Afar</em>, adjective: the brief space between two messages where I remember the exact shape of your hugs.</p>
+          <p>We wrote this dictionary together. Each entry a breadcrumb back to us.</p>
+        </div>
+        <div class="line"><div class="dot" aria-hidden="true"></div></div>
+        <div class="card right">
+          <h3>Blessed with the Best Sister </h3>
+          <p>My Forever Teammate Tobi🤝 Life has its ups and downs, but one thing I’ve always known: I can count on you. You’ve been my teammate in every sensethrough secrets, struggles, dreams, and victories. You’re my ride or die, and I wouldn’t trade you for anything.💕</p>
+        </div>
+      </div>
+
+      <!-- Row 4 -->
+      <div class="t-row">
+        <div class="card left">
+          <h3>TOBI</h3>
+          <p>My Person 🤍
+You’re more than just family you’re the one who knows me in ways no one else ever could. Tobi, you’ve always had this magical gift of looking at me and instantly knowing what I’m feeling, even when I stay quiet. That kind of bond is rare, precious, and something I’ll treasure forever. I loveeee you 🥹💕</p>
+        </div>
+        <div class="line"><div class="dot" aria-hidden="true"></div></div>
+        <div class="card right">
+          <h3>No matter What</h3>
+          <p>No matter what, I’ll always be grateful that I get to call you my sister my constant, my safe place, and my forever friend,The Laughs That Heal 😂
+No one can make me laugh like you do. Our inside jokes, our silly faces, the way we can turn any dull moment into something unforgettable it’s therapy for my soul. Thank you for being my healer without even trying</p>
+        </div>
+      </div>
+
+      <!-- Row 5 -->
+      <div class="t-row">
+        <div class="card left">
+          <h3>Missing You</h3>
+          <p>miss you every day, but I carry your love with me always. Counting down until I see you again 🤍</p>
+        </div>
+        <div class="line"><div class="dot" aria-hidden="true"></div></div>
+        <div class="card right">
+          <h3>Gratitude, Written Twelve Ways</h3>
+          <p>Thank you for the tough love that felt like a blanket, the advice that came with snacks, the mischief you allowed, the boundaries you taught, the way you clap for my smallest steps, and the way you never kept score. Thank you for being the first friend and the forever one.</p>
+        </div>
+      </div><!-- You can duplicate more t-row blocks to add memories and reach any length you like. -->
+    </div>
+  </section>
+
+  <!-- LETTERS / LONG FORM LOVE (add as much as you want) -->
+  <section aria-labelledby="letters">
+    <h2 id="letters" class="center" style="font-family: Pacifico, cursive; font-size: clamp(26px, 5vw, 44px); margin: 0 0 20px;">Letters I’d Mail You If Miles Needed Stamps</h2>
+    <p class="center" style="max-width: 900px; margin: 0 auto 24px;">Here are little letters for late nights and early mornings. Swipe the dots or use the arrows on your keyboard. You can add more slides by copying a <code>.slide</code> block.</p>
+
+    <div class="letters">
+      <div class="carousel" id="carousel" aria-roledescription="carousel" aria-label="Letters carousel">
+        <div class="slides" id="slides" tabindex="0">
+          <div class="slide" aria-roledescription="slide">
+            <h4>Letter 1 — On Being Lucky</h4>
+            <p>Sometimes I wonder what my life would sound like without your harmony. Then I remember: I never have to know. We are the kind of sisters who make distance blush, who treat time zones like hopscotch squares. I am lucky in loud ways, sure—but the luckiest part is quiet: it’s knowing you are out there living your brave life and also holding mine so gently from afar.</p>
+            <p>When I list my blessings, your name keeps showing up in cursive. You’re the miracle that learned how to text back with sparkles.</p>
+          </div>
+          <div class="slide" aria-roledescription="slide">
+            <h4>Letter 2 — You Are MY home</h4>
+            <p>Today I made toast and thought, “She’d laugh at how dramatic I am about butter.” I watered my plants the way you taught me—singing a little. I folded laundry like you do (no, I did not nail the fitted sheet). These are small things, but they’re our thread. We sew a life from tiny stitches; from here, I can feel the pattern tug, and I smile.</p>
+            <p>If home is a chorus of habits, you’re the melody I hum through them all.</p>
+          </div>
+          <div class="slide" aria-roledescription="slide">
+            <h4>Letter 3 — The Courage You Loan Me</h4>
+            <p>On days my voice feels shy, I borrow yours. I ask myself, “What would my sister say?” and suddenly I’m kinder to me. I stand up a little taller. It’s like your belief is a jacket I keep by the door—zip it up, step outside, face the weather. Thank you for tailoring courage to my size.</p>
+          </div>
+          <div class="slide" aria-roledescription="slide">
+            <h4>Letter 4 — Our Future Traditions</h4>
+            <p>Let’s promise to keep inventing holidays: “First Warm Rain Day,” “Pajama Brunch,” “Text Me Your Sky Hour.” Let’s keep planting time that grows into laughter. We’ll meet in a kitchen someday soon, argue about cinnamon again, and pull something perfect from the oven. Till then, I’ll send you pictures of clouds shaped like hearts. You’ll send me voice notes that sound like home.</p>
+          </div>
+        </div>
+      </div>
+      <div class="car-buttons" id="dots" aria-label="Slide selectors"></div>
+    </div>
+
+    <div class="center" style="margin-top:18px;">
+      <a class="btn" href="#gallery">Add More Memories ↓</a>
+    </div>
+  </section>
+
+  <!-- GALLERY (drop in more pictures) -->
+  <section id="gallery" aria-labelledby="photos">
+    <h2 id="photos" class="center" style="font-family: Pacifico, cursive; font-size: clamp(26px, 5vw, 44px); margin: 0 0 20px;">Our Tiny Photo Garden 🌸</h2>
+    <p class="center" style="max-width: 900px; margin: 0 auto 24px;">Drop in as many photos as you want. Replace the <code>src</code> values with your filenames. The grid reshapes on phones so everything stays adorable.</p>
+
+    <div class="gallery">
+      <!-- 🔄 Replace with your own images and sizes -->
+      <div class="tile span-6"><img src="va.jpeg.jpg" alt="Sisters laughing" /></div>
+      <div class="tile span-3"><img src="h.jpeg.jpg" alt="A favorite snack we share" /></div>
+      <div class="tile span-3"><img src="a.jpeg.jpg" alt="The road that leads home" /></div>
+      <div class="tile span-4"><img src="b.jpeg.jpg" alt="Our cozy corner" /></div>
+      <div class="tile span-4"><img src="c.jpeg.jpg" alt="A silly selfie" /></div>
+      <div class="tile span-4"><img src="d.jpeg.jpg" alt="Our shoes by the door" /></div>
+    </div>
+  </section>
+
+  <!-- LONG GRATITUDE (feel free to keep expanding; copy/paste paragraphs to reach any length you need) -->
+  <section aria-labelledby="gratitude">
+    <h2 id="gratitude" class="center" style="font-family: Pacifico, cursive; font-size: clamp(26px, 5vw, 44px); margin: 0 0 20px;">A Far-Away Gratitude List That Never Ends</h2>
+    <div style="max-width: 900px; margin: 0 auto;">
+      <p>Because you exist, I am a softer version of myself. You’re the teacher who never grades, the coach who brings snacks, the quiet lighthouse whenever my weather gets dramatic. There are so many tiny proofs that I’m lucky to have you: the saved voicemails I replay on trains, the recipe notes in your handwriting, the “call me when you’re home” you never forget to say.</p>
+      <p>I’m grateful for your fierce tenderness—the kind that protects without making a cage, that cheers without making noise, that stays even when the staying looks like distance. I’m grateful for the way you make room for both my bravery and my wobble. You see me whole and still say “more laughter, please.”</p>
+      <p>I’m grateful for the way we share time like a sweater: passing it back and forth, stretching it without ruining it, keeping each other warm even across miles. I’m grateful for your certainty that ordinary moments deserve ceremony: the first mango of summer, the last page of a book, the way rain sounds on our old window. You taught me how to clap for simple things. You taught me that celebration is a daily vitamin.</p>
+      <p>I’m grateful for your advice that never pretends to be law, for your jokes that arrive right on time, for your silence that says “I’m here” better than any essay. I’m grateful for your courage—the kind that sits with people in their mess, holds their hand, and refuses to point at the clock. You don’t rush the heart. You let it remember itself.</p>
+      <p>I’m grateful that you are my sister in the way that matters most: chosen, daily, delighted. The miles are merely a stretchy ribbon between us. We tug and it wiggles with light.</p>
+
+      <!-- Duplicate the following block as many times as you want for more words -->
+      <div class="more">
+        <p>When I speak about you, people say my voice gets brighter. I think that’s your reflection. You’ve always been my favorite mirror—the one that shows me my kindest angles. On days I forget who I am, I borrow your eyes. You hand me back a version of me that is brave and silly and capable of the big love you modeled first.</p>
+        <p>If I could bottle the feeling of your hug, I’d label it “remedy for everything” and carry it everywhere. Until then, I pack our memories like tiny medicines: the time we danced in the kitchen in socks; the time you let me cry for a whole hour and then made me laugh before I could wipe my face; the time we got lost and decided it was a tour. Our greatest adventures often begin with bad directions and end with good snacks.</p>
+        <p>Distance has taught me a sweet secret: love travels faster than worry. Whenever I send a thought your way, it gets there before the ache does. That’s why I fill my pockets with wishes for you—quiet, glittering, stubbornly hopeful. May your mornings be gentle. May your afternoons find you laughing. May your nights feel like soft applause from all the days you did your best.</p>
+        <p>And because you’re you, I know you’re somewhere making someone’s day easier without keeping score. You’ve always been effortless at generosity. You hold doors, you hold stories, you hold people together. I study you like a favorite poem and still discover new meanings.</p>
+      </div>
+      <!-- /Duplicate block --><p>In case the miles get loud: I adore you, I’m cheering for you, and I’m so, so lucky to have you. Always. Forever. No returns, no exchanges—only upgrades in silliness.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>Made with big-sister energy and a ridiculous number of hearts. 💕</p>
+    <p class="note">Edit this page to add more memories and letters. To reach a very long length, copy/paste more <code>.t-row</code> blocks and paragraphs in the Gratitude section.</p>
+  </footer>
+
+  <script>
+    // Floating hearts generator
+    const heartsWrap = document.getElementById('hearts');
+    const HEARTS = 24;
+    function spawnHearts(n=HEARTS){
+      heartsWrap.innerHTML = '';
+      for(let i=0;i<n;i++){
+        const s = document.createElement('span');
+        const size = 8 + Math.random()*20;
+        s.style.width = size + 'px';
+        s.style.height = size + 'px';
+        s.style.left = (Math.random()*100) + 'vw';
+        s.style.animationDuration = (10 + Math.random()*12) + 's';
+        s.style.animationDelay = (-Math.random()*10) + 's';
+        s.style.opacity = .4 + Math.random()*.5;
+        heartsWrap.appendChild(s);
+      }
+    }
+    spawnHearts();
+
+    // Music controls
+    const audio = document.getElementById('song');
+    const playBtn = document.getElementById('play');
+    const pauseBtn = document.getElementById('pause');
+    playBtn.addEventListener('click', ()=> audio.play().catch(()=>{}));
+    pauseBtn.addEventListener('click', ()=> audio.pause());
+
+    // More hearts toggle
+    const heartsToggle = document.getElementById('heartsToggle');
+    let more = false;
+    heartsToggle.addEventListener('click', ()=>{
+      more = !more;
+      spawnHearts(more ? HEARTS*2 : HEARTS);
+    });
+
+    // Smooth scroll through sections
+    document.getElementById('scroll').addEventListener('click', ()=>{
+      document.getElementById('memories').scrollIntoView({behavior:'smooth', block:'start'});
+    });
+
+    // Reveal on scroll
+    const cards = document.querySelectorAll('.card');
+    const observer = new IntersectionObserver(entries=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting) e.target.style.animationPlayState = 'running';
+      });
+    }, { threshold: .1 });
+    cards.forEach(c=> observer.observe(c));
+
+    // Letters carousel
+    const slides = document.getElementById('slides');
+    const dotsWrap = document.getElementById('dots');
+    const slideCount = slides.children.length;
+    let current = 0;
+
+    function updateCarousel(){
+      [...dotsWrap.children].forEach((d,i)=> d.classList.toggle('active', i===current));
+    }
+
+    for(let i=0;i<slideCount;i++){
+      const dot = document.createElement('button');
+      dot.setAttribute('aria-label', 'Go to slide ' + (i+1));
+      dot.addEventListener('click', ()=>{ current=i; updateCarousel(); });
+      dotsWrap.appendChild(dot);
+    }
+    updateCarousel();
+
+    // Keyboard nav
+    slides.addEventListener('keydown', (e)=>{
+      if(e.key === 'ArrowRight') { current = (current+1)%slideCount; updateCarousel(); }
+      if(e.key === 'ArrowLeft')  { current = (current-1+slideCount)%slideCount; updateCarousel(); }
+    });
+
+    // Auto-advance every 9s (pause when not visible)
+    let auto = setInterval(()=>{ current = (current+1)%slideCount; updateCarousel(); }, 9000);
+    document.addEventListener('visibilitychange', ()=>{
+      if(document.hidden) clearInterval(auto);
+      else auto = setInterval(()=>{ current = (current+1)%slideCount; updateCarousel(); }, 9000);
+    });
+  </script>
+</body>
+</html>
